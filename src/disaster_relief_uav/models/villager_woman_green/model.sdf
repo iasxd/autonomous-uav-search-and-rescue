@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+<model name="villager_woman_green">
+  <static>true</static>
+  <link name="link">
+    <visual name="visual"><geometry><mesh><uri>model://villager_woman_green/meshes/villager_woman_green.obj</uri></mesh></geometry>
+      <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.05 0.05 0.05 1</specular><double_sided>true</double_sided>
+        <pbr><metal><albedo_map>model://villager_woman_green/meshes/villager_woman_green.png</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material></visual>
+    <collision name="body"><pose>0 0 0.833 0 0 0</pose><geometry><box><size>0.488 0.456 1.666</size></box></geometry></collision>
+  </link>
+</model>
+</sdf>

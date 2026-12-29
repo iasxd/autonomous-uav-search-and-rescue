@@ -1,0 +1,82 @@
+# Parameters for all disaster-relief nodes.
+# Geometry values must match tools/generate_environment.py:
+#   home_enu    = UAV spawn (0, 0) on the 4 cm helipad + 0.24 m base_link height
+#   search_area = SEARCH_AREA
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+human_detector:
+  ros__parameters:
+    model: relief_person_yolov8n.pt   # aerial fine-tuned (tools/train_detector.py); or yolov8n.pt, custom .pt ...
+    fallback_model: yolov8n.pt
+    device: auto                 # "auto" (CUDA if available), "cpu", "0"
+    confidence: 0.25
+    iou: 0.45
+    image_size: 960              # inference resolution (camera is 960x720): small people need full res
+    rate_hz: 4.0
+    person_class_id: 0           # COCO "person"
+    min_box_px: 6
+    target_height: 0.8           # bbox centre ~ torso height above ground [m]
+    home_enu: [0.0, 0.0, 0.28]
+    camera_lever_arm_frd: [0.25, 0.0, 0.03]
+    camera_hfov: 1.3
+    max_tilt_deg: 25.0
+    publish_annotated: true
+
+mission_manager:
+  ros__parameters:
+    search_area: [15.0, 75.0, -30.0, 30.0]   # x_min, x_max, y_min, y_max  (world ENU, m)
+    home_enu: [0.0, 0.0, 0.28]
+    scan_altitude: 15.0          # AGL; tallest obstacles are ~9 m
+    lane_overlap: 0.3
+    scan_yaw_deg: 0.0            # nose north -> wide image axis across the N-S lanes
+    scan_speed: 3.5
+    cruise_speed: 5.0
+    vertical_speed: 1.5
+    max_accel: 1.5
+    camera_width: 960
+    camera_height: 720
+    camera_hfov: 1.3
+    min_confidence: 0.3
+    cluster_radius: 4.0
+    min_detections: 3            # hits needed to confirm a survivor
+    min_cluster_confidence: 0.5  # ... and their mean YOLO score (false positives average < 0.4)
+    package_exclusion_radius: 2.5  # ignore "people" on top of a dropped medkit
+    verify_time: 4.0             # hover overhead re-detection window [s]
+    verify_min_detections: 2
+    auto_confirm: true           # false -> wait for /uav/mission/confirm_delivery
+    operator_timeout: 90.0
+    deliver_during_survey: true  # false -> finish the survey first, then deliver nearest-first
+    drop_altitude: 8.0
+    drop_offset: 1.5             # release 1.5 m beside the survivor (towards base), not on their head
+    drop_position_tolerance: 0.4
+    drop_velocity_tolerance: 0.25
+    drop_settle_time: 2.0
+    drop_max_wait: 25.0
+    post_drop_wait: 3.0
+    packages: 3
+    startup_settle_time: 20.0
+    loop_pause: 8.0              # loop:=true: time on the pad before reloading and flying again [s]
+    report_dir: ~/.ros/disaster_relief
+
+payload_controller:
+  ros__parameters:
+    bays: 3
+    package_models: [medkit_1, medkit_2, medkit_3]
+    servo_step: 1.0471976        # 60 deg per bay
+    servo_travel_time: 0.6
+    landed_speed: 0.05
+    landed_height: 0.3
+    landed_still_time: 0.5
+    bay_offsets_x: [-0.105, 0.0, 0.105]   # BAY_OFFSETS_X in the generator
+    bay_height: 0.175            # BASE_LINK_Z + BAY_Z
+
+mission_visualizer:
+  ros__parameters:
+    home_enu: [0.0, 0.0, 0.28]
+    search_area: [15.0, 75.0, -30.0, 30.0]
+    camera_width: 960
+    camera_height: 720
+    camera_hfov: 1.3
+    camera_lever_arm_frd: [0.25, 0.0, 0.03]

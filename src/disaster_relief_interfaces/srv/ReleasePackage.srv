@@ -1,0 +1,7 @@
+# Release the next package (bay = 0) or a specific bay (1..N).
+uint8 bay
+---
+bool success
+uint8 bay
+uint8 packages_remaining
+string message

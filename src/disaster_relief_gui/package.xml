@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>disaster_relief_gui</name>
+  <version>1.0.0</version>
+  <description>Gazebo window plugin: chase camera locked on the relief UAV</description>
+  <maintainer email="user@example.com">disaster_relief_uav</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>gz_gui_vendor</depend>
+  <depend>gz_rendering_vendor</depend>
+  <depend>gz_plugin_vendor</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

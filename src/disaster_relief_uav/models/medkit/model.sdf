@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="medkit">
+    <!-- Medical supply package. Starts attached to the UAV through a
+         DetachableJoint (declared in the x500_relief model) and falls under
+         gravity once the joint is released. -->
+    <link name="link">
+      <inertial>
+        <mass>0.15</mass>
+        <inertia><ixx>0.00014125</ixx><iyy>0.0001625</iyy><izz>0.00018125</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://medkit/meshes/box.obj</uri></mesh></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><specular>0.08 0.08 0.08 1</specular><pbr><metal><albedo_map>model://relief_materials/textures/medkit.png</albedo_map><roughness>0.60</roughness><metalness>0</metalness></metal></pbr></material>
+      </visual>
+      <collision name="collision">
+        <geometry><box><size>0.09 0.08 0.07</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <bounce><restitution_coefficient>0.05</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+    </link>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>20</odom_publish_frequency>
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>medkit</robot_base_frame>
+    </plugin>
+  </model>
+</sdf>
